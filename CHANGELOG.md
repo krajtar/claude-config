@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased] - 2026-08-30
 
 ### Added
+- `c` menu option 5, shown when switchboard's wrapper around `c` is loaded: asks for a name and a first prompt, starts the session with `claude --bg` (so switchboard's Jane can type into it) and attaches to it
 - `--remote-control` flag applied to all real `claude` invocations from the shell wrapper (menu choices, `ch`, `cs`)
 - `CLAUDE-base.md` rule: always commit at the end of any work that produced artifacts (code, config, docs), without pushing/merging past what's already confirmed
 

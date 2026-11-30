@@ -78,7 +78,7 @@ claude plugin marketplace add <path-to-this-repo> && claude plugin install cache
 
 | Alias/Function | Description |
 |----------------|-------------|
-| `c` | Interactive menu: local / skip permissions / Headroom proxy / Headroom + skip permissions |
+| `c` | Interactive menu: local / skip permissions / Headroom proxy / Headroom + skip permissions, and, when [switchboard](https://github.com/krajtar/switchboard)'s wrapper is loaded, a background session Jane can type into |
 | `ch` | `claude --chrome --remote-control` |
 | `cs` | `claude --dangerously-skip-permissions --remote-control` |
 

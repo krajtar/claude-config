@@ -25,6 +25,11 @@ if [[ -n "$_CLAUDE_SHELL_C_DEFINED" ]] || ! type c &>/dev/null; then
       echo "  2) Local + skip permissions"
       echo "  3) Local + Headroom proxy"
       echo "  4) Local + Headroom + skip permissions"
+      # 5 only when switchboard's wrapper around `c` (in ~/.zshrc) is loaded: it adds the
+      # plugin, so the session is reported to the gateway and Jane can type into it.
+      local jane=""
+      type _sb_c_orig &>/dev/null && jane=1
+      [[ -n "$jane" ]] && echo "  5) Background, with Jane (switchboard can type into it)"
       printf "Choice [1]: "
       read -r choice
       case "${choice:-1}" in
@@ -53,6 +58,21 @@ if [[ -n "$_CLAUDE_SHELL_C_DEFINED" ]] || ! type c &>/dev/null; then
           fi
           ANTHROPIC_BASE_URL=http://127.0.0.1:8787 claude --dangerously-skip-permissions --remote-control
           [[ -n "$proxy_pid" ]] && kill "$proxy_pid" 2>/dev/null
+          ;;
+        5)
+          [[ -n "$jane" ]] || { echo "Invalid choice."; return 1; }
+          # Only a background session takes a prompt from outside, and it needs a first prompt.
+          local name prompt out id
+          printf "Name [%s]: " "$(basename "$PWD")"
+          read -r name
+          printf "First prompt: "
+          read -r prompt
+          [[ -n "$prompt" ]] || { echo "A background session needs a first prompt."; return 1; }
+          out=$(unset ANTHROPIC_BASE_URL; claude --bg --name "${name:-$(basename "$PWD")}" -- "$prompt" 2>&1) \
+            || { echo "$out"; return 1; }
+          echo "$out"
+          id=$(printf '%s\n' "$out" | grep -oE 'backgrounded · [[:alnum:]]+' | head -1 | awk '{print $NF}')
+          [[ -n "$id" ]] && command claude attach "$id"
           ;;
         *) echo "Invalid choice."; return 1 ;;
       esac
