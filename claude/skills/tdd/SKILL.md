@@ -11,25 +11,25 @@ Strict TDD: RED → GREEN → REFACTOR. No production code without a failing tes
 
 ### RED: Write a Failing Test
 1. Write the smallest test that describes the next behavior to implement
-2. Run the test — it MUST fail. If it passes, your test isn't testing anything new
+2. Run the test and watch it fail. If it passes, it isn't testing anything new
 3. Confirm the failure message is clear and points at the right thing
 
 ### GREEN: Make It Pass
-1. Write the MINIMUM production code to make the test pass
+1. Write the minimum production code to make the test pass
 2. No more, no less — resist the urge to implement ahead of the tests
-3. Run the test — it MUST pass now
+3. Run the test; it passes now
 4. Run the full related test suite — nothing else should have broken
 
 ### REFACTOR: Clean Up
 1. With tests green, improve the code: remove duplication, clarify names, simplify
 2. Run tests after each refactoring change — they must stay green
-3. Do NOT add new behavior during refactoring
+3. Add no new behavior while refactoring
 
 Then repeat the cycle for the next behavior.
 
-## Iron Laws
+## Rules
 
-- **Wrote production code before the test? Delete it and start over.** No exceptions. The test drives the design.
+- **Wrote production code before the test? Delete it and start over.** The test drives the design.
 - **One behavior per cycle**: Each RED-GREEN-REFACTOR iteration adds exactly one behavior
 - **Tests must be deterministic**: No flaky tests, no time-dependent assertions, no network calls in unit tests
 

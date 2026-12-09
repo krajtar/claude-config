@@ -5,7 +5,7 @@ allowed-tools: Read, Grep, Glob, Agent
 argument-hint: <feature description or requirements>
 ---
 
-Design an implementation plan before writing any code. Hard gate: NO code changes until the user approves the plan.
+Design an implementation plan. No code changes until the user approves it.
 
 ## Process
 
@@ -57,11 +57,10 @@ Design an implementation plan before writing any code. Hard gate: NO code change
    - A brief description of the change
    - Reasoning if the approach isn't obvious
 
-5. **Wait for approval**. Do NOT write any code until the user says to proceed.
+5. **Wait for approval** before writing any code.
 
 ## Rules
 
-- **No code until approved**: The plan is the deliverable. Implementation comes after.
 - **File paths are required**: Every step must reference specific files. Vague steps like "update the backend" are not acceptable.
 - **Order matters**: Steps should be in dependency order (things that other steps depend on come first)
 - **Include verification**: The plan must end with how to verify the feature works

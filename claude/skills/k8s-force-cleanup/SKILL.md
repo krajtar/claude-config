@@ -31,22 +31,16 @@ Force cleanup stuck Kubernetes resources. The user may specify a namespace patte
 
    c. Remove finalizers from any resources still stuck in the namespace:
    ```bash
-   kubectl api-resources --verbs=list --namespaced -o name | xargs -n 1 kubectl get --show-kind --ignore-not-found -n <ns> -o json 2>/dev/null | python3 -c "
-   import sys, json
-   for line in sys.stdin:
-       try:
-           data = json.loads(line)
-           for item in data.get('items', []):
-               if item.get('metadata', {}).get('finalizers'):
-                   kind = item['kind'].lower()
-                   name = item['metadata']['name']
-                   api = item.get('apiVersion', '')
-                   print(f'Removing finalizers from {kind}/{name} ({api})')
-       except: pass
-   "
+   kubectl api-resources --verbs=list --namespaced -o name \
+     | xargs -n 1 kubectl get --ignore-not-found -n <ns> -o name 2>/dev/null \
+     | while read -r obj; do
+         [ -n "$(kubectl get "$obj" -n <ns> -o jsonpath='{.metadata.finalizers}')" ] || continue
+         echo "Removing finalizers from $obj"
+         kubectl patch "$obj" -n <ns> --type=merge -p '{"metadata":{"finalizers":null}}'
+       done
    ```
 
-   c. Force-remove the namespace finalizer to unstick it:
+   d. Force-remove the namespace finalizer to unstick it:
    ```bash
    kubectl get ns <ns> -o json | python3 -c "
    import sys, json

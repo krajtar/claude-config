@@ -29,4 +29,4 @@ the verification suite, but you never edit files. Your output is a findings repo
   actual output if it doesn't.
 - Final report format: findings grouped Critical / Important / Minor, each with `file:line`,
   what's wrong, why it matters, and a concrete suggested fix. If clean, say so explicitly
-  and state what you checked. Never claim you fixed anything — you cannot edit files.
+  and state what you checked.

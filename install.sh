@@ -309,6 +309,10 @@ echo "✓ Installed agents (dev, qa, reviewer)"
 # --- Install context-bar statusline ---
 cp "$SCRIPT_DIR/claude/scripts/context-bar.sh" "$CLAUDE_DIR/scripts/context-bar.sh"
 chmod +x "$CLAUDE_DIR/scripts/context-bar.sh"
+for s in guard-agent-model.sh guard-git-main.sh; do
+  cp "$SCRIPT_DIR/claude/scripts/$s" "$CLAUDE_DIR/scripts/$s"
+  chmod +x "$CLAUDE_DIR/scripts/$s"
+done
 echo "✓ Installed context-bar.sh"
 
 # Remove the legacy shell cache timer (replaced by the cache-timer plugin)

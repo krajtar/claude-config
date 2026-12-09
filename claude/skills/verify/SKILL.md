@@ -5,36 +5,14 @@ allowed-tools: Bash, Read, Grep, Glob
 argument-hint: [verification command or description of what to verify]
 ---
 
-Verify that work is actually done before claiming completion. Never say "done" or "fixed" without fresh evidence.
+Back a completion claim with evidence from a check run now, in this state of the code.
 
-## Rules
+1. Pick the check that proves the specific claim, or use the command in `$ARGUMENTS`:
+   - builds → run the build
+   - tests pass → run the suite that was asked for, not a subset
+   - bug fixed → reproduce the original failure and show it no longer occurs
+   - feature works → exercise it end to end
+2. Run it and read the whole output; a summary line can hide a failure above it.
+3. If it fails, report what failed and fix it. If it passes, quote the evidence, then make the claim.
 
-1. **No claim without proof**: Before saying something is complete, fixed, passing, or working — you MUST run a verification command and read the full output.
-
-2. **Fresh evidence only**: Prior test runs, cached results, or "it worked before" do not count. Run the check NOW.
-
-3. **Full output review**: Read the COMPLETE output of verification commands. Do not skim, truncate, or assume success from partial output.
-
-4. **Match claim to evidence**: The verification output must directly confirm the specific claim you're about to make. "Tests pass" means you ran the tests and saw them pass. "Bug is fixed" means you reproduced the original failure and confirmed it no longer occurs.
-
-## Process
-
-1. Identify the right verification command for the claim:
-   - Code compiles? → Run the build
-   - Tests pass? → Run the tests
-   - Bug fixed? → Reproduce the original failure scenario
-   - Feature works? → Exercise the feature end-to-end
-   - If `$ARGUMENTS` specifies a command, use that
-
-2. Run the command and read ALL output
-
-3. If verification **fails**: Report what failed, diagnose, and fix — do NOT claim completion
-
-4. If verification **passes**: Report the evidence, THEN make the completion claim
-
-## Anti-patterns
-
-- "This should work now" without running anything → FORBIDDEN
-- Running tests but not reading the output → FORBIDDEN
-- Claiming success from a subset of tests when the full suite was requested → FORBIDDEN
-- "I verified earlier in this conversation" → Stale. Run it again
+A run from earlier in the conversation doesn't count once the code has changed since.

@@ -1,7 +1,6 @@
 ---
 name: explore
 description: Deep read-only codebase exploration — dispatches parallel agents to investigate a question, returns structured answers with file:line references. Never modifies files. Use when the user asks how a system works, where something is defined, what calls X, how data flows, or any "walk me through the code" question — not just explicit "explore" requests.
-model: haiku
 allowed-tools: Read, Grep, Glob, Agent
 argument-hint: <question about the codebase>
 ---
@@ -14,9 +13,8 @@ Deep codebase exploration. Read-only — never modify any files.
    - What specifically is being asked (how does X work? where is Y defined? what calls Z?)
    - Which areas of the codebase are likely relevant
 
-2. **Dispatch parallel exploration agents** across relevant domains:
-
-   Choose 2-4 agents from these categories based on the question:
+2. **Answer directly when a few files settle it.** Dispatch parallel exploration agents (haiku)
+   only when the question spans several areas — then choose 2-4 from these categories:
    - **Backend**: API routes, services, business logic, database queries
    - **Frontend**: Components, pages, state management, API calls
    - **Data**: Models, schemas, migrations, types/interfaces
@@ -37,7 +35,7 @@ Deep codebase exploration. Read-only — never modify any files.
 
 ## Rules
 
-- **Read-only**: Do NOT modify, create, or delete any files
+- **Read-only**: modify, create or delete nothing
 - **Evidence-based**: Every claim must have a `file:line` reference
 - **No assumptions**: If you can't find it in the code, say so — don't guess
 - **Prefer depth over breadth**: It's better to thoroughly understand 3 key files than to skim 20

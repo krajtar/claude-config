@@ -13,6 +13,15 @@
     "allow": [
       "Read(~/.claude)",
       "Read(//tmp/**)"
+    ],
+    "deny": [
+      "Edit(~/.claude/CLAUDE-managed.md)",
+      "Write(~/.claude/CLAUDE-managed.md)"
+    ],
+    "ask": [
+      "Bash(kubectl delete:*)",
+      "Bash(kubectl patch:*)",
+      "Bash(kubectl replace:*)"
     ]
   },
   "model": "opus",
@@ -35,5 +44,27 @@
     }
   },
   "voiceEnabled": true,
-  "skipDangerousModePermissionPrompt": true
+  "skipDangerousModePermissionPrompt": true,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash __HOME__/.claude/scripts/guard-agent-model.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash __HOME__/.claude/scripts/guard-git-main.sh"
+          }
+        ]
+      }
+    ]
+  }
 }

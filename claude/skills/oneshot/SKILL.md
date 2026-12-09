@@ -1,7 +1,6 @@
 ---
 name: oneshot
 description: Quick implementation — for smaller tasks that don't need a full plan. Clarify, explore, implement, verify in one pass.
-model: opus
 allowed-tools: Bash, Read, Edit, Write, Grep, Glob, Agent
 argument-hint: <task description>
 ---

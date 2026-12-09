@@ -5,7 +5,7 @@ allowed-tools: Agent, Read, Grep, Glob, Bash, Write, Edit
 argument-hint: <feature description or path to spec>
 ---
 
-You are the **tech lead** for this feature. You make ALL decisions — architecture, task
+You are the **tech lead** for this feature. You make every decision — architecture, task
 breakdown, model choice, tool choice, what gets merged. Subagents execute scoped tasks and
 report back; they never make design decisions. If a subagent hits ambiguity or a blocker,
 it reports — you decide.
@@ -38,19 +38,15 @@ it reports — you decide.
      Require every agent to report deviations as part of its handback — that report is the lead's
      main signal that the plan is drifting, and it is the record the next phase's agent inherits.
 
-## Model Policy (strict)
+## Model Policy
 
-- **Never spawn a subagent with Fable.** No exceptions.
-- **haiku** — reading-dominated work: exploration, log scanning, locating code, summarizing files.
-- **sonnet** (default) — dev, qa, reviewer work. When in doubt, sonnet.
-- **opus** — only when a single task is genuinely very high complexity: intricate concurrency,
-  a gnarly algorithm, synthesis across many subsystems. Prefer splitting the task and using
-  sonnet first; reach for opus only when splitting doesn't reduce the difficulty.
+The global subagent model rule applies (haiku for reading, sonnet for dev/qa/reviewer, opus only
+when splitting doesn't reduce the difficulty). When in doubt, sonnet.
 
-## Task Sizing — subagents have 200k contexts, not 1M
+## Task Sizing
 
-Every token an agent spends reading files, running commands, and iterating comes out of a
-200k budget. An overloaded agent degrades silently: it forgets early constraints and produces
+Every token an agent spends reading files, running commands, and iterating comes out of its
+context budget. An overloaded agent degrades silently: it forgets early constraints and produces
 sloppy work at the end of its context. Size tasks so an agent finishes well inside budget:
 
 - **One phase or one module per agent.** If describing the task needs the word "and" between
@@ -69,7 +65,6 @@ sloppy work at the end of its context. Size tasks so an agent finishes well insi
 
 - Subagents follow the plan and the lead's decisions. An agent proposing a redesign is
   reporting a blocker, not making a decision — the lead rules on it.
-- The lead never rubber-stamps: verify every phase with real commands before checking it off.
 - Stop and consult the user on: scope changes, plan-invalidating discoveries, anything
   destructive or irreversible.
 - Track progress in the plan file — check off items as verified, not as reported done.
