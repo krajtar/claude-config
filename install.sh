@@ -463,10 +463,10 @@ if command -v claude &>/dev/null; then
   _install_plugin() {
     local pkg="$1" label="$2"
     local err
-    err=$(claude plugin install "$pkg" 2>&1 >/dev/null)
-    if [ $? -eq 0 ]; then
+    # Test inside the if: under set -e a bare failing err=$(...) would end the script
+    if err=$(claude plugin install "$pkg" 2>&1 >/dev/null); then
       echo "✓ Installed $label"
-    elif echo "$err" | grep -qi "already"; then
+    elif grep -qi "already" <<<"$err"; then
       echo "✓ $label already installed"
     else
       echo "⊘ Failed to install $label"
@@ -474,6 +474,8 @@ if command -v claude &>/dev/null; then
     fi
   }
   _install_plugin playwright@claude-plugins-official "playwright plugin"
+  # Listed in settings.json's extraKnownMarketplaces, but listing doesn't add it
+  claude plugin marketplace add ykdojo/claude-code-tips >/dev/null 2>&1 || true
   _install_plugin dx@ykdojo "dx plugin"
   # This repo is a local marketplace; plugins are read straight from the clone
   claude plugin marketplace add "$SCRIPT_DIR" >/dev/null 2>&1 || true
